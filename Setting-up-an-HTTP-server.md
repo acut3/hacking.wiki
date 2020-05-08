@@ -10,7 +10,7 @@ A signed X.509 certificate can be obtained from [Let's Encrypt](https://letsencr
     ```
 1. Generate the signed certificates
 
-    To verify that the requested names really point to the local system, `certbot` will temporarily write a random, secret key to `{DocumentRoot}/.well-known/acme-challenge/{RandomFileName}`, download it from letsencrypt's machines using each of the requested subject names, and verify that the secret key inside the file is the expected one. That means the requested names must point to your local Apache server. If for example you have any CNAME pointing to an external service, you will need to temporarily make them point to your server while `cerbot` is validating them.
+    To verify that the requested names really point to the local system, `certbot` will temporarily write a random, secret key to `{DocumentRoot}/.well-known/acme-challenge/{RandomFileName}`, download it from letsencrypt's machines using each of the requested subject names, and verify that the secret key inside the file is the expected one.
 
     ```shell
     # certbot certonly --apache --email abc@lmn.xyz -d acut3.xyz,www.acut3.xyz[,...]
