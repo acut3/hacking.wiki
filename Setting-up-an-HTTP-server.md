@@ -1,3 +1,5 @@
+Assuming Ubuntu on AWS.
+
 # HTTPS
 
 ## Obtaining Signed Certificates
