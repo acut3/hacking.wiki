@@ -1,8 +1,6 @@
 Assuming Ubuntu on AWS.
 
-# HTTPS
-
-## Obtaining Signed Certificates
+# Obtaining Signed Certificates
 
 A signed X.509 certificate can be obtained from [Let's Encrypt](https://letsencrypt.org/) using the `certbot` tool.
 
@@ -19,7 +17,7 @@ A signed X.509 certificate can be obtained from [Let's Encrypt](https://letsencr
     ```
     The certificates are saved to `/etc/letsencrypt/archive/acut3.xyz/`, and symlink to the latest version will be created under `/etc/letsencrypt/live/acut3.xyz/`.
 
-## Configuring Apache for SSL
+# Configuring Apache for SSL
 
 1. Enable the SSL module
     ```shell
