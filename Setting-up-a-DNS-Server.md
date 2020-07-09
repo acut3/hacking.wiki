@@ -20,7 +20,7 @@ Here we'll configure a bind9 server for the `acut3.xyz` zone. The zone will upda
         listen-on-v6 { any; };
     };
     ```
-1. Declare a new zone file in `/etc/bind/named.conf.local`. To allow dynamic updates, the zone file must be located a directory that is writable by the bind9 process. Since Ubuntu uses `apparmor` (see `/etc/apparmor.d/usr.sbin.named`), we'll put the zone file in the `/usr/lib/bind/` directory:
+1. Declare a new zone file in `/etc/bind/named.conf.local`. To allow dynamic updates, the zone file must be located a directory that is writable by the bind9 process. Since Ubuntu uses `apparmor` (see `/etc/apparmor.d/usr.sbin.named`), we'll put the zone file in the `/usr/lib/bind/` directory, rather than the read-only `/etc/bind/` directory:
     ```
     zone "acut3.xyz" {
         type master;
