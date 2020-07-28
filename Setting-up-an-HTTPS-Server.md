@@ -19,7 +19,7 @@ A signed X.509 certificate can be obtained from [Let's Encrypt](https://letsencr
 
 # Obtaining Signed Wildcard Certificates
 
-To obtain a wildcard certificate, `certbot`'s DNS challenge must be used instead of the web server challenge used above. Auto-renewal is only possible if the DNS accept dynamic updates and a TSIG key is provided to `certbot`.
+To obtain a wildcard certificate, `certbot`'s DNS challenge must be used instead of the web server challenge used above. Auto-renewal is only possible if the DNS accept dynamic updates (see [[Setting up a DNS Server]]) and a TSIG key is provided to `certbot`.
 
 1. Install the `dns-rfc2136` plugin:
 
