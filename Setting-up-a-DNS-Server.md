@@ -1,4 +1,4 @@
-Here we'll configure a bind9 server for the `acut3.xyz` zone. The zone will updatable dynamically.
+Here we'll configure a bind9 server for the `acut3.xyz` zone. The zone will be updatable dynamically, either locally with `nsupdate -l` or using a TSIG key. 
 
 # Initial Configuration
 
