@@ -45,26 +45,29 @@ To obtain a wildcard certificate, `certbot`'s DNS challenge must be used instead
 1. Run `certbot`:
 
    ```shell
-   certbot certonly --dns-rfc2136 --dns-rfc2136-credentials /etc/letsencrypt/rfc2136.ini --email your.email@something.com -d acut3.xyz,*.acut3.xyz
+   certbot certonly --dns-rfc2136 \
+                    --dns-rfc2136-credentials /etc/letsencrypt/rfc2136.ini \
+                    --email your.email@something.com \
+                    -d 'acut3.xyz,*.acut3.xyz'
    ```
 
 # Configuring Apache for SSL
 
 1. Enable the SSL module
-    ```shell
-    # a2enmod ssl
-    ```
+   ```shell
+   a2enmod ssl
+   ```
 1. Enable the default virtual site for port 443:
-    ```shell
-    # a2ensite default-ssl.conf
-    ```
+   ```shell
+   a2ensite default-ssl.conf
+   ```
 
 1. Edit `/etc/apache2/sites-enabled/default-ssl.conf` and change the following two lines to make Apache use the newly generated certificates:
-    ```
-    SSLCertificateFile    /etc/letsencrypt/live/acut3.xyz/fullchain.pem
-    SSLCertificateKeyFile /etc/letsencrypt/live/acut3.xyz/privkey.pem
-    ```
+   ```
+   SSLCertificateFile    /etc/letsencrypt/live/acut3.xyz/fullchain.pem
+   SSLCertificateKeyFile /etc/letsencrypt/live/acut3.xyz/privkey.pem
+   ```
 1. Restart Apache
-    ```
-    # systemctl restart apache2.service
-    ```
+   ```shell
+   systemctl restart apache2.service
+   ```
