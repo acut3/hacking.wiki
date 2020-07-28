@@ -6,16 +6,47 @@ A signed X.509 certificate can be obtained from [Let's Encrypt](https://letsencr
 
 1. Install `certbot`
     ```shell
-    # apt-get install certbot
+    apt-get install certbot
     ```
 1. Generate the signed certificates
 
     To verify that the requested names really point to the local system, `certbot` will temporarily write a random, secret key to `{DocumentRoot}/.well-known/acme-challenge/{RandomFileName}`, download it from letsencrypt's machines using each of the requested subject names, and verify that the secret key inside the file is the expected one.
 
     ```shell
-    # certbot certonly --apache --email abc@lmn.xyz -d acut3.xyz,www.acut3.xyz[,...]
+    certbot certonly --apache --email your.email@something.com -d acut3.xyz,www.acut3.xyz[,...]
     ```
     The certificates are saved to `/etc/letsencrypt/archive/acut3.xyz/`, and symlink to the latest version will be created under `/etc/letsencrypt/live/acut3.xyz/`.
+
+# Obtaining Signed Wildcard Certificates
+
+To obtain a wildcard certificate, `certbot`'s DNS challenge must be used instead of the web server challenge used above. Auto-renewal is only possible if the DNS accept dynamic updates and a TSIG key is provided to `certbot`.
+
+1. Install the `dns-rfc2136` plugin:
+
+   ```shell
+   apt install python3-certbot-dns-rfc2136
+   ```
+
+1. Create a `/etc/letsencrypt/rfc2136.ini` file and give it `640` permissions:
+
+   ```
+   # Target DNS server
+   dns_rfc2136_server = 127.0.0.1
+   # Target DNS port
+   dns_rfc2136_port = 53
+   # TSIG key name
+   dns_rfc2136_name = rndc-key
+   # TSIG key secret
+   dns_rfc2136_secret = YOUR_TSIG_KEY
+   # TSIG key algorithm
+   dns_rfc2136_algorithm = HMAC-SHA256
+   ```
+
+1. Run `certbot`:
+
+   ```shell
+   certbot certonly --dns-rfc2136 --dns-rfc2136-credentials /etc/letsencrypt/rfc2136.ini --email your.email@something.com -d acut3.xyz,*.acut3.xyz
+   ```
 
 # Configuring Apache for SSL
 
