@@ -19,3 +19,9 @@ $ adb shell pm list packages
 $ adb shell pm path <package>
 $ adb pull <path>
 ```
+
+Install APK on emulated device:
+
+```
+adb install <file.apk>
+```
