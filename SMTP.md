@@ -1,3 +1,3 @@
 ```shell
-python -m smtpd -d -c DebuggingServer 0.0.0.0:25
+python -m smtpd -dc DebuggingServer 0.0.0.0:25
 ```
