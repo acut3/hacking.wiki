@@ -70,3 +70,11 @@ Make it point back to the normal address with a 0 TTL:
 ```
 echo -e "del rebind.acut3.xyz\nadd rebind.acut3.xyz 0 IN A 52.202.182.111\nsend" | sudo nsupdate -l
 ```
+
+# Dump
+
+```
+sudo rndc dumpdb -zones
+```
+
+Zones are dumped to `/var/cache/bind/named_dump.db`
