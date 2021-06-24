@@ -78,3 +78,15 @@ sudo rndc dumpdb -zones
 ```
 
 Zones are dumped to `/var/cache/bind/named_dump.db`
+
+# Email
+
+Add an MX record and the matching SPF for `acut3.xyz`:
+
+```sh
+cat <<EOF | sudo nsupdate -l
+add acut3.xyz 120 IN TXT "v=spf1 -all"
+add acut3.xyz 120 IN MX 10 smtp.acut3.xyz
+send
+EOF
+```
