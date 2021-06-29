@@ -62,13 +62,20 @@ Dynamic updates can be made using the `nsupdate -l` command.
 For example, to make `rebind.acut3.xyz` point to `169.254.169.254` with a 0 TTL:
 
 ```
-echo -e "del rebind.acut3.xyz\nadd rebind.acut3.xyz 0 IN A 169.254.169.254\nsend" | sudo nsupdate -l
+echo <<EOF | sudo nsupdate -l
+del rebind.acut3.xyz
+add rebind.acut3.xyz 0 IN A 169.254.169.254
+send
+EOF
 ```
 
 Make it point back to the normal address with a 0 TTL:
 
 ```
-echo -e "del rebind.acut3.xyz\nadd rebind.acut3.xyz 0 IN A 52.202.182.111\nsend" | sudo nsupdate -l
+echo <<EOF | sudo nsupdate -l
+del rebind.acut3.xyz
+add rebind.acut3.xyz 0 IN A 52.202.182.111
+send
 ```
 
 # Dump
