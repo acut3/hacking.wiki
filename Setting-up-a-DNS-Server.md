@@ -100,7 +100,7 @@ EOF
 
 # Iptables
 
-Malicious users frequently use spoofed DNS requests to have DNS servers send responses to their targets. Disabling recursion is the most important step to prevent this, but the server will still send a REJECTED response (30 bytes) to the spoofed address. I don't believe this can be prevented by bind itself, but we can block those responses with iptables.
+Malicious users frequently use spoofed DNS requests to have DNS servers send responses to their targets. Disabling recursion is the most important step to prevent this, but the server will still send a REJECTED response (30 bytes) to the spoofed address. I don't believe this can be prevented by bind itself, but we can block those responses with iptables. Unfortunately it won't prevent those requests from clogging our logs.
 
 Add an iptables rule to prevent any non-authoritative answers from being sent through our public interface:
 
