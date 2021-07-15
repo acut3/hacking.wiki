@@ -100,7 +100,9 @@ EOF
 
 # Iptables
 
-Add an iptables rule to prevent any non-authoritative answers from being sent:
+Malicious users frequently use spoofed DNS requests to have DNS servers send responses to their targets. Disabling recursion is the most important step to prevent this, but the server will still send a REJECTED response (30 bytes) to the spoofed address. I don't believe this can be prevented by bind itself, but we can block those responses with iptables.
+
+Add an iptables rule to prevent any non-authoritative answers from being sent through our public interface:
 
 ```sh
 iptables -A OUTPUT -o eth0 -p udp -m udp --sport 53 -m bpf \
