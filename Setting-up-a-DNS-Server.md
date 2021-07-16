@@ -100,9 +100,19 @@ EOF
 
 # Iptables
 
-Malicious users frequently use spoofed DNS requests to have DNS servers send responses to their targets. Disabling recursion is the most important step to prevent this, but the server will still send a REJECTED response (30 bytes) to the spoofed address. I don't believe this can be prevented by bind itself, but we can block those responses with iptables. Unfortunately it won't prevent those requests from clogging our logs.
+## Drop requests for non-authoritative domains
 
-Add an iptables rule to prevent any non-authoritative answers from being sent through our public interface:
+Malicious actors frequently use DNS servers for DDoS using DNS amplification attacks. Disabling recursive requests takes care of the "amplification" part, but those malicious requests will still clog your log files. This can be avoided by adding an iptable rule to drop any incoming DNS request for domains we don't have authority for.
+
+```sh
+iptables -A INPUT -i eth0 -p udp --dport 53 -m string --algo bm --from 40 \
+         ! --hex-string '|05|acut3|03|xyz|00|' \
+         -j DROP
+```
+
+## Drop non-authoritative responses
+
+Not super useful, but an interesting example of using a BPF filter:
 
 ```sh
 iptables -A OUTPUT -o eth0 -p udp -m udp --sport 53 -m bpf \
