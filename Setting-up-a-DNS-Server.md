@@ -102,7 +102,7 @@ EOF
 
 ## Drop requests for non-authoritative domains
 
-Malicious actors frequently use DNS servers for DDoS using DNS amplification attacks. Disabling recursive requests takes care of the "amplification" part, but those malicious requests will still clog your log files. This can be avoided by adding an iptable rule to drop any incoming DNS request for domains we don't have authority for.
+Malicious actors frequently use DNS servers for DDoS using DNS amplification attacks. Disabling recursive requests takes care of the "amplification" part (a "rejected" response will be sent to the spoofed IP, but it's only 30 bytes long and not longer than the request itself), but those malicious requests will still clog up your log files. This can be avoided by adding an iptable rule to drop any incoming DNS request for domains we don't have authority for.
 
 ```sh
 iptables -A INPUT -i eth0 -p udp --dport 53 -m string --algo bm --from 40 \
