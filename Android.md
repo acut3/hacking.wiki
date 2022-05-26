@@ -20,6 +20,17 @@ $ adb shell pm path <package>
 $ adb pull <path>
 ```
 
+Decompile/recompile APK:
+
+```
+$ apktool d com.example.sub -o patched/
+
+$ apktool b patched/ -o com.example.sub.patched.apk
+
+$ keytool -genkey -v -keystore my-release-key.keystore -alias acut3 -keyalg RSA -keysize 2048 -validity 10000
+$ jarsigner -verbose -sigalg SHA1withRSA -digestalg SHA1 -keystore my-release-key.keystore com.example.sub.patched.apk acut3
+```
+
 Install APK on emulated device:
 
 ```
