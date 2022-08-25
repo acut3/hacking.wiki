@@ -47,6 +47,7 @@ To obtain a wildcard certificate, `certbot`'s DNS challenge must be used instead
    ```shell
    certbot certonly --dns-rfc2136 \
                     --dns-rfc2136-credentials /etc/letsencrypt/rfc2136.ini \
+                    --dns-rfc2136-propagation-seconds 180 \
                     --email your.email@something.com \
                     -d 'acut3.xyz,*.acut3.xyz'
    ```
