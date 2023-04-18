@@ -1,7 +1,7 @@
 ## Aggregate by key
 
 ```sh
-jq -s 'reduce .[] as $e ({}; . + {($e.key):(.[$e.key] + [$e.value])})
+jq -s 'reduce .[] as $e ({}; . + {($e.key):(.[$e.key] + [$e.value])})'
 ```
 
 tuns:
