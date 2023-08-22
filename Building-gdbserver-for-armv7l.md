@@ -1,4 +1,4 @@
-This is how I compiled a static version of gdbserver 8.2 for use on a rooted home router. This particular router has a BCM963138 CPU, which has an armv7l architecture (so, 32 bits). It runs a small linux system.
+This is how I compiled a static version of gdbserver 13.2 for use on a rooted home router. This particular router has a BCM963138 CPU, which has an armv7l architecture (so, 32 bits). It runs a small linux system.
 
 Since this particular CPU doesn't support hardware floating points, we need a toolchain with the GNU EABI and soft float. The latest toolchain I could find on <https://developer.arm.com/> that had these feature is GCC 8.2, so that's what we're going to use.
 
