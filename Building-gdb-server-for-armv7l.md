@@ -36,5 +36,5 @@ export LDFLAGS=-static
 make -j 32    # I have 32 logical cores :)
 
 # This is optional but will result in a much smaller binary
-arm-linux-gnueabi-strip gdbserver
+arm-linux-gnueabi-strip -s gdbserver
 ```
