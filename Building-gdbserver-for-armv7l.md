@@ -13,6 +13,8 @@ tar --zstd -xvf gcc-arm-8.2-2019.01-x86_64-arm-linux-gnueabi.tar.xz
 
 ## Get GDB
 
+Latest version (13.2 at this time) compiles fine:
+
 ```sh
 wget https://ftp.gnu.org/gnu/gdb/gdb-13.2.tar.xz
 tar --zstd -xvf gdb-13.2.tar.xz
