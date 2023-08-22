@@ -13,27 +13,25 @@ tar --zstd -xvf gcc-arm-8.2-2019.01-x86_64-arm-linux-gnueabi.tar.xz
 
 ## Get GDB
 
-The latest version of gdbserver doesn't compile with this toolchain. To play it safe and avoid wasting time, I switched to the same version (8.2) we're using for the toolchain.
-
 ```sh
-wget https://ftp.gnu.org/gnu/gdb/gdb-8.2.1.tar.xz
-tar --zstd -xvf gdb-8.2.1.tar.xz
+wget https://ftp.gnu.org/gnu/gdb/gdb-13.2.tar.xz
+tar --zstd -xvf gdb-13.2.tar.xz
 ```
 
 ## Build gdbserver
 
 ```sh
-cd gdb-8.2.1/gdb/gdbserver
+cd gdb-13.2
 mkdir obj
 cd obj
 
 # Start a new shell to preserve our environment
 bash
-export PATH=$(realpath ../../../../gcc-arm-8.2-2019.01-x86_64-arm-linux-gnueabi/bin):$PATH
+export PATH=$(realpath ../../gcc-arm-8.2-2019.01-x86_64-arm-linux-gnueabi/bin):$PATH
 export CC=arm-linux-gnueabi-gcc
 export LDFLAGS=-static
 ../configure --host arm-linux-gnueabi
-make -j 32    # I have 32 logical cores :)
+make -j 32 all-gdbserver    # I have 32 logical cores :)
 
 # This is optional but will result in a much smaller binary
 arm-linux-gnueabi-strip -s gdbserver
