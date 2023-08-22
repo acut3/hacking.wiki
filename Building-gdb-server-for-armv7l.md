@@ -20,7 +20,7 @@ wget https://ftp.gnu.org/gnu/gdb/gdb-8.2.1.tar.xz
 tar --zstd -xvf gdb-8.2.1.tar.xz
 ```
 
-## Build GDB
+## Build gdbserver
 
 ```sh
 cd gdb-8.2.1/gdb/gdbserver
