@@ -13,7 +13,7 @@ tar --zstd -xvf gcc-arm-8.2-2019.01-x86_64-arm-linux-gnueabi.tar.xz
 
 ## Get GDB
 
-The latest version of GSB doesn't compile with this toolchain. To play it safe and avoid wasting time, I switched to the same version (8.2) we're using for the toolchain.
+The latest version of gdbserver doesn't compile with this toolchain. To play it safe and avoid wasting time, I switched to the same version (8.2) we're using for the toolchain.
 
 ```sh
 wget https://ftp.gnu.org/gnu/gdb/gdb-8.2.1.tar.xz
