@@ -4,7 +4,7 @@ Since this particular CPU doesn't support hardware floating points, we need a to
 
 ## Get the Toolchain
 
-Download and extract the toolchain. It's available on <https://developer.arm.com/downloads/-/arm-gnu-toolchain-downloads> by followign "GNU toolchain releases for A-profile processors (discontinued)", "Downloads: 8.2-2019.01", "AArch32 target with soft float (arm-linux-gnueabi)", "gcc-arm-8.2-2019.01-x86_64-arm-linux-gnueabi.tar.xz":
+Download and extract the toolchain. It's available on <https://developer.arm.com/downloads/-/arm-gnu-toolchain-downloads> by following "GNU toolchain releases for A-profile processors (discontinued)", "Downloads: 8.2-2019.01", "AArch32 target with soft float (arm-linux-gnueabi)", "gcc-arm-8.2-2019.01-x86_64-arm-linux-gnueabi.tar.xz":
 
 ```sh
 wget https://developer.arm.com/-/media/Files/downloads/gnu-a/8.2-2019.01/gcc-arm-8.2-2019.01-x86_64-arm-linux-gnueabi.tar.xz
