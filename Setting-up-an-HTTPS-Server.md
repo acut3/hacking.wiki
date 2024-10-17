@@ -49,7 +49,7 @@ To obtain a wildcard certificate, `certbot`'s DNS challenge must be used instead
                     --dns-rfc2136-credentials /etc/letsencrypt/rfc2136.ini \
                     --dns-rfc2136-propagation-seconds 180 \
                     --email your.email@something.com \
-                    -d 'acut3.xyz,*.acut3.xyz'
+                    -d 'acut3.red,*.acut3.red,*.ipv6.acut3.red'
    ```
 
 # Configuring Apache for SSL
