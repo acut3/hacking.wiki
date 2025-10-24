@@ -40,3 +40,7 @@ Install APK on emulated device:
 ```console
 $ adb install <file.apk>
 ```
+
+## Resources
+
+https://tuxplorer.com/posts/account-takeover-via-jsb/ - addJavascriptInterface, @JavascriptInterface
