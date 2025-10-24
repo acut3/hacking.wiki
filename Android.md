@@ -44,3 +44,4 @@ $ adb install <file.apk>
 ## Resources
 
 https://tuxplorer.com/posts/account-takeover-via-jsb/ - addJavascriptInterface, @JavascriptInterface
+https://pit.bearblog.dev/modding-and-distributing-mobile-apps-with-frida/ - frida, objection
