@@ -1,6 +1,6 @@
 ## Listening Services
 
-```shell
+```sh
 ss -lntp
 ss -lnup
 ```
