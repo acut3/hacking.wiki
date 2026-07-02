@@ -1,5 +1,10 @@
 ## Listening Services
 
+```shell
+ss -lntp
+ss -lnup
+```
+
 ## Packet Sockets
 
 ```sh
